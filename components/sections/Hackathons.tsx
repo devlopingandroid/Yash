@@ -28,7 +28,7 @@ export const Hackathons: React.FC = () => {
         <SectionBadge number="08." title="Hackathons" />
         <a
           href="#hackathons"
-          className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm font-semibold text-accent-teal hover:text-accent-teal-hover transition-colors group self-start sm:self-auto"
+          className="inline-flex items-center gap-2 font-sans text-xs sm:text-sm font-semibold text-accent-teal hover:text-accent-teal-hover transition-colors group self-start sm:self-auto"
         >
           <span>View All</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -65,7 +65,7 @@ export const Hackathons: React.FC = () => {
               {/* Photo Fallback Graphics */}
               <div className="hackathon-photo-fallback hidden absolute inset-0 bg-gradient-to-br from-dark-surface via-dark-bg to-accent-teal/10 flex-col items-center justify-center p-4 text-center">
                 <Trophy className="w-12 h-12 text-accent-teal mb-2" />
-                <span className="font-mono text-xs font-bold text-primary">
+                <span className="font-sans text-xs font-bold text-primary">
                   {item.name}
                 </span>
               </div>
@@ -75,25 +75,25 @@ export const Hackathons: React.FC = () => {
                 {/* Result Status & Year Line */}
                 <div className="flex items-center gap-2 mb-2 flex-wrap">
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${getResultBadgeStyle(
+                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-sans font-bold border ${getResultBadgeStyle(
                       item.result
                     )}`}
                   >
                     {item.result}
                   </span>
-                  <span className="text-[10px] font-mono text-stone-300 bg-black/60 px-2 py-0.5 rounded-md border border-white/10">
+                  <span className="text-[10px] font-sans text-stone-300 bg-black/60 px-2 py-0.5 rounded-md border border-white/10">
                     {item.year}
                   </span>
                 </div>
 
                 {/* Hackathon Title */}
-                <h3 className="text-base sm:text-lg font-extrabold text-white group-hover:text-accent-teal transition-colors tracking-tight">
+                <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-accent-teal transition-colors tracking-tight">
                   {item.name}
                 </h3>
 
                 {/* Optional Project Subtitle */}
                 {item.projectTitle && (
-                  <p className="text-xs font-mono text-stone-300 line-clamp-1 mt-0.5">
+                  <p className="text-xs font-sans text-stone-300 line-clamp-1 mt-0.5">
                     {item.projectTitle}
                   </p>
                 )}

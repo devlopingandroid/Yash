@@ -14,9 +14,9 @@ export const Card: React.FC<CardProps> = ({
 }) => {
   return (
     <div
-      className={`bg-dark-surface border border-dark-border rounded-2xl p-6 shadow-card-subtle transition-all duration-300 ${
+      className={`bg-dark-surface border border-dark-border rounded-lg p-6 transition-colors duration-200 ${
         hoverGlow
-          ? "hover:border-accent-teal/40 hover:shadow-teal-glow"
+          ? "hover:border-accent-teal/40"
           : ""
       } ${className}`}
       {...props}

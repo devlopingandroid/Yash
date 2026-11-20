@@ -119,7 +119,7 @@ const ProjectCard3D: React.FC<{ project: Project; index: number }> = ({
             </div>
 
             {/* Browser URL bar snippet */}
-            <div className="text-[10px] font-mono text-muted bg-dark-surface px-3 py-0.5 rounded-md border border-dark-border/50 truncate max-w-[140px] flex items-center gap-1">
+            <div className="text-[10px] font-sans text-muted bg-dark-surface px-3 py-0.5 rounded-md border border-dark-border/50 truncate max-w-[140px] flex items-center gap-1">
               <span className="text-accent-teal/70">https://</span>
               <span>{project.title.toLowerCase().replace(/\s+/g, "")}.app</span>
             </div>
@@ -132,7 +132,7 @@ const ProjectCard3D: React.FC<{ project: Project; index: number }> = ({
             className="block relative aspect-video bg-dark-bg overflow-hidden border-b border-dark-border/70 group-hover:opacity-95 transition-opacity cursor-pointer z-20"
           >
             {/* Category Tag Pill Top-Right */}
-            <div className="absolute top-3 right-3 z-20 px-2.5 py-1 text-[11px] font-mono font-semibold bg-dark-surface/90 text-accent-teal border border-accent-teal/30 rounded-lg backdrop-blur-md shadow-md flex items-center gap-1.5">
+            <div className="absolute top-3 right-3 z-20 px-2.5 py-1 text-[11px] font-sans font-semibold bg-dark-surface/90 text-accent-teal border border-accent-teal/30 rounded-lg backdrop-blur-md shadow-md flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-accent-teal animate-pulse" />
               <span>{project.tag}</span>
             </div>
@@ -152,10 +152,10 @@ const ProjectCard3D: React.FC<{ project: Project; index: number }> = ({
             />
             <div className="project-fallback hidden absolute inset-0 bg-dark-surface flex-col items-center justify-center p-4 text-center border border-dark-border">
               <Code2 className="w-10 h-10 text-accent-teal/80 mb-2" />
-              <span className="font-mono font-bold text-sm text-primary">
+              <span className="font-sans font-bold text-sm text-primary">
                 {project.title}
               </span>
-              <span className="text-[11px] text-muted font-mono mt-1">
+              <span className="text-[11px] text-muted font-sans mt-1">
                 Project Preview
               </span>
             </div>
@@ -188,7 +188,7 @@ const ProjectCard3D: React.FC<{ project: Project; index: number }> = ({
               {project.techBadges.map((badge, badgeIdx) => (
                 <span
                   key={badgeIdx}
-                  className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-dark-bg/80 text-muted/90 border border-dark-border/70 group-hover:border-accent-teal/20 transition-colors"
+                  className="px-2 py-0.5 rounded-md text-[11px] font-sans bg-dark-bg/80 text-muted/90 border border-dark-border/70 group-hover:border-accent-teal/20 transition-colors"
                 >
                   {badge}
                 </span>
@@ -202,7 +202,7 @@ const ProjectCard3D: React.FC<{ project: Project; index: number }> = ({
           <Link
             href={caseStudyUrl}
             onClick={handleCaseStudyClick}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-bold bg-accent-teal/10 hover:bg-accent-teal text-accent-teal hover:text-white border border-accent-teal/30 hover:border-accent-teal transition-all duration-200 shadow-sm group/btn cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-sans font-bold bg-accent-teal/10 hover:bg-accent-teal text-accent-teal hover:text-white border border-accent-teal/30 hover:border-accent-teal transition-all duration-200 shadow-sm group/btn cursor-pointer"
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>Explore Case Study</span>
@@ -255,7 +255,7 @@ export const Projects: React.FC = () => {
         </div>
         <a
           href="#projects"
-          className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm font-semibold text-accent-teal hover:text-accent-teal-hover transition-colors group self-start sm:self-auto"
+          className="inline-flex items-center gap-2 font-sans text-xs sm:text-sm font-semibold text-accent-teal hover:text-accent-teal-hover transition-colors group self-start sm:self-auto"
         >
           <Sparkles className="w-3.5 h-3.5 text-accent-teal" />
           <span>Case Studies & Architecture</span>

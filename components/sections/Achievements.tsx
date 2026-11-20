@@ -37,7 +37,7 @@ export const Achievements: React.FC = () => {
     >
       <div className="flex items-center justify-between gap-4 mb-6">
         <SectionBadge title="Key Achievements & Gallery" className="mb-0" />
-        <span className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-muted bg-dark-surface/80 px-3 py-1 rounded-full border border-dark-border">
+        <span className="hidden sm:flex items-center gap-1.5 text-xs font-sans text-muted bg-dark-surface/80 px-3 py-1 rounded-full border border-dark-border">
           <Sparkles className="w-3.5 h-3.5 text-accent-teal animate-pulse" />
           Click any card to expand
         </span>
@@ -109,11 +109,11 @@ export const Achievements: React.FC = () => {
 
                 {/* Badge Tag on Image */}
                 <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-black/60 text-accent-teal border border-accent-teal/40 backdrop-blur-md">
+                  <span className="px-3 py-1 rounded-full text-xs font-sans font-bold bg-black/60 text-accent-teal border border-accent-teal/40 backdrop-blur-md">
                     {selectedAchievement.tag}
                   </span>
                   {selectedAchievement.isHero && (
-                    <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 backdrop-blur-md flex items-center gap-1">
+                    <span className="px-3 py-1 rounded-full text-xs font-sans font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 backdrop-blur-md flex items-center gap-1">
                       <Trophy className="w-3 h-3 text-amber-300" />
                       Featured
                     </span>
@@ -124,14 +124,14 @@ export const Achievements: React.FC = () => {
               {/* Modal Body Info */}
               <div className="p-6 sm:p-8 space-y-4">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs font-mono text-accent-teal">
+                  <div className="flex items-center gap-2 text-xs font-sans text-accent-teal">
                     <Calendar className="w-3.5 h-3.5" />
                     <span>{selectedAchievement.year}</span>
                     <span>•</span>
                     <span>{selectedAchievement.subtitle}</span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-primary tracking-tight">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-primary tracking-tight">
                     {selectedAchievement.title}
                   </h3>
                 </div>
@@ -171,7 +171,7 @@ const AchievementPosterCard: React.FC<AchievementPosterCardProps> = ({ item, onC
 
       {/* Top Badge Tag */}
       <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5">
-        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-black/60 text-accent-teal border border-accent-teal/30 backdrop-blur-sm">
+        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-sans font-bold bg-black/60 text-accent-teal border border-accent-teal/30 backdrop-blur-sm">
           {item.tag}
         </span>
       </div>
@@ -183,7 +183,7 @@ const AchievementPosterCard: React.FC<AchievementPosterCardProps> = ({ item, onC
 
       {/* Bottom Text Content with strong contrast */}
       <div className="absolute bottom-0 left-0 right-0 p-4 z-10 space-y-1">
-        <div className="flex items-center gap-2 text-[11px] font-mono text-accent-teal">
+        <div className="flex items-center gap-2 text-[11px] font-sans text-accent-teal">
           <span>{item.year}</span>
           <span>•</span>
           <span className="truncate text-stone-300">{item.subtitle}</span>

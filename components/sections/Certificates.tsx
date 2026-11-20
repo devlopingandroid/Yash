@@ -62,7 +62,7 @@ export const Certificates: React.FC = () => {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-3.5 py-1.5 text-xs font-mono font-medium rounded-lg whitespace-nowrap transition-all border ${
+              className={`px-3.5 py-1.5 text-xs font-sans font-medium rounded-lg whitespace-nowrap transition-all border ${
                 isActive
                   ? "bg-accent-teal text-white font-bold border-accent-teal shadow-sm"
                   : "bg-dark-surface/90 text-muted border-dark-border hover:text-primary hover:border-accent-teal/40"
@@ -119,10 +119,10 @@ export const Certificates: React.FC = () => {
 
                   {/* Issuer Name & Year Badge */}
                   <div className="flex items-center gap-2 mb-2 flex-wrap justify-center">
-                    <span className="text-xs font-mono text-muted font-medium">
+                    <span className="text-xs font-sans text-muted font-medium">
                       {cert.issuer}
                     </span>
-                    <span className="text-[10px] font-mono text-accent-teal bg-accent-teal/10 px-2 py-0.5 rounded-full border border-accent-teal/20">
+                    <span className="text-[10px] font-sans text-accent-teal bg-accent-teal/10 px-2 py-0.5 rounded-full border border-accent-teal/20">
                       {cert.year}
                     </span>
                   </div>
@@ -153,7 +153,7 @@ export const Certificates: React.FC = () => {
       <div className="mt-12 text-center">
         <a
           href="#certificates"
-          className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm font-semibold text-accent-teal hover:text-accent-teal-hover transition-colors group"
+          className="inline-flex items-center gap-2 font-sans text-xs sm:text-sm font-semibold text-accent-teal hover:text-accent-teal-hover transition-colors group"
         >
           <span>View All Certificates</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -184,7 +184,7 @@ export const Certificates: React.FC = () => {
               {/* Modal Header */}
               <div className="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-dark-border">
                 <div>
-                  <span className="text-xs font-mono text-accent-teal">
+                  <span className="text-xs font-sans text-accent-teal">
                     {selectedCert.issuer} • {selectedCert.year}
                   </span>
                   <h3 className="text-xl font-bold text-primary mt-1">
@@ -217,10 +217,10 @@ export const Certificates: React.FC = () => {
                 />
                 <div className="modal-cert-fallback hidden absolute inset-0 bg-dark-surface flex-col items-center justify-center p-6 text-center">
                   <Award className="w-16 h-16 text-accent-teal mb-3" />
-                  <span className="font-mono font-bold text-lg text-primary">
+                  <span className="font-sans font-bold text-lg text-primary">
                     {selectedCert.title}
                   </span>
-                  <span className="text-xs text-muted font-mono mt-1">
+                  <span className="text-xs text-muted font-sans mt-1">
                     Verified Credential Preview
                   </span>
                 </div>
@@ -228,7 +228,7 @@ export const Certificates: React.FC = () => {
 
               {/* Modal Footer Actions */}
               <div className="flex items-center justify-between gap-4 pt-2 border-t border-dark-border/60">
-                <span className="text-xs font-mono text-muted">
+                <span className="text-xs font-sans text-muted">
                   Category: {selectedCert.category}
                 </span>
 

@@ -80,7 +80,7 @@ export const Gallery: React.FC = () => {
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <SectionBadge title="Photo Gallery & Publications" />
-        <span className="text-xs font-mono text-muted flex items-center gap-1.5 self-start sm:self-auto">
+        <span className="text-xs font-sans text-muted flex items-center gap-1.5 self-start sm:self-auto">
           <Sparkles className="w-3.5 h-3.5 text-accent-teal" />
           <span>
             Showing {displayedGallery.length} of {filteredGallery.length} in {activeCategory}
@@ -104,7 +104,7 @@ export const Gallery: React.FC = () => {
                 setSelectedIndex(null);
                 setShowAll(false);
               }}
-              className={`px-3.5 py-1.5 text-xs font-mono font-medium rounded-lg whitespace-nowrap transition-all border flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 text-xs font-sans font-medium rounded-lg whitespace-nowrap transition-all border flex items-center gap-1.5 ${
                 isActive
                   ? "bg-accent-teal text-white font-bold border-accent-teal shadow-sm"
                   : "bg-dark-surface/90 text-muted border-dark-border hover:text-primary hover:border-accent-teal/40"
@@ -114,7 +114,7 @@ export const Gallery: React.FC = () => {
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-md ${
                   isActive
-                    ? "bg-white/25 text-white font-extrabold"
+                    ? "bg-white/25 text-white font-semibold"
                     : "bg-dark-bg text-muted/80"
                 }`}
               >
@@ -165,10 +165,10 @@ export const Gallery: React.FC = () => {
                 {/* Image Fallback */}
                 <div className="gallery-image-fallback hidden absolute inset-0 bg-gradient-to-br from-dark-surface via-dark-bg to-accent-teal/10 flex-col items-center justify-center p-4 text-center border border-dark-border">
                   <Camera className="w-10 h-10 text-accent-teal mb-2" />
-                  <span className="font-mono text-xs font-bold text-primary">
+                  <span className="font-sans text-xs font-bold text-primary">
                     {item.title}
                   </span>
-                  <span className="text-[10px] text-muted font-mono mt-1">
+                  <span className="text-[10px] text-muted font-sans mt-1">
                     {item.category}
                   </span>
                 </div>
@@ -176,7 +176,7 @@ export const Gallery: React.FC = () => {
                 {/* Overlaid Bottom Gradient & Hover Captions */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-85 group-hover:opacity-95 transition-opacity flex flex-col justify-between p-4 z-10">
                   <div className="flex justify-between items-start">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-black/60 text-accent-teal border border-accent-teal/40 backdrop-blur-sm">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-sans font-bold bg-black/60 text-accent-teal border border-accent-teal/40 backdrop-blur-sm">
                       {item.category}
                     </span>
                     <div className="p-1.5 rounded-lg bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
@@ -204,7 +204,7 @@ export const Gallery: React.FC = () => {
         <div className="mt-8 flex justify-center">
           <button
             onClick={() => setShowAll((prev) => !prev)}
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-dark-surface/90 hover:bg-accent-teal/15 text-accent-teal border border-dark-border hover:border-accent-teal/50 font-mono text-xs sm:text-sm font-semibold transition-all duration-300 shadow-lg group hover:scale-[1.02]"
+            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-dark-surface/90 hover:bg-accent-teal/15 text-accent-teal border border-dark-border hover:border-accent-teal/50 font-sans text-xs sm:text-sm font-semibold transition-all duration-300 shadow-lg group hover:scale-[1.02]"
           >
             {showAll ? (
               <>
@@ -272,10 +272,10 @@ export const Gallery: React.FC = () => {
               {/* Modal Header */}
               <div className="flex items-center justify-between gap-4 pb-3 mb-3 border-b border-dark-border">
                 <div className="flex items-center gap-3">
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-accent-teal/20 text-accent-teal border border-accent-teal/30">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-sans font-bold bg-accent-teal/20 text-accent-teal border border-accent-teal/30">
                     {selectedItem.category}
                   </span>
-                  <span className="text-xs font-mono text-muted">
+                  <span className="text-xs font-sans text-muted">
                     Photo {selectedIndex! + 1} of {filteredGallery.length}
                   </span>
                 </div>
@@ -305,10 +305,10 @@ export const Gallery: React.FC = () => {
                 />
                 <div className="modal-photo-fallback hidden absolute inset-0 bg-dark-surface flex-col items-center justify-center p-6 text-center">
                   <Camera className="w-16 h-16 text-accent-teal mb-3" />
-                  <span className="font-mono font-bold text-lg text-primary">
+                  <span className="font-sans font-bold text-lg text-primary">
                     {selectedItem.title}
                   </span>
-                  <span className="text-xs text-muted font-mono mt-1">
+                  <span className="text-xs text-muted font-sans mt-1">
                     Photo Lightbox Preview
                   </span>
                 </div>

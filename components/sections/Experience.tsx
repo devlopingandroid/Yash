@@ -87,7 +87,7 @@ export const Experience: React.FC = () => {
             <button
               key={item.id}
               onClick={() => setActiveIndex(idx)}
-              className={`px-3 py-1 rounded-lg text-xs font-mono transition-all duration-200 cursor-pointer ${
+              className={`px-3 py-1 rounded-lg text-xs font-sans transition-all duration-200 cursor-pointer ${
                 activeIndex === idx
                   ? "bg-accent-teal text-white shadow-sm font-bold"
                   : "text-muted hover:text-primary hover:bg-dark-border/30 font-medium"
@@ -181,7 +181,7 @@ export const Experience: React.FC = () => {
                     </span>
 
                     {item.current && (
-                      <span className="text-xs sm:text-sm font-mono text-muted font-medium">
+                      <span className="text-xs sm:text-sm font-sans text-muted font-medium">
                         Most Recent
                       </span>
                     )}
@@ -198,7 +198,7 @@ export const Experience: React.FC = () => {
                         {item.company}
                       </div>
 
-                      <p className="text-xs font-mono text-muted pt-0.5">
+                      <p className="text-xs font-sans text-muted pt-0.5">
                         {item.period} &nbsp;|&nbsp; {item.location}
                       </p>
                     </div>
@@ -222,7 +222,7 @@ export const Experience: React.FC = () => {
                       <div
                         className={`logo-fallback ${
                           item.logoUrl ? "hidden" : "flex"
-                        } items-center justify-center w-full h-full font-mono font-bold text-accent-teal text-xs`}
+                        } items-center justify-center w-full h-full font-sans font-bold text-accent-teal text-xs`}
                       >
                         {item.company.substring(0, 2).toUpperCase()}
                       </div>
@@ -335,7 +335,7 @@ export const Experience: React.FC = () => {
                         <Award className="w-5 h-5 text-accent-teal" />
                         <span>{selectedCert.role}</span>
                       </h3>
-                      <p className="text-xs font-mono text-accent-teal mt-0.5">
+                      <p className="text-xs font-sans text-accent-teal mt-0.5">
                         {selectedCert.company} &nbsp;•&nbsp; Official Verified Certificate
                       </p>
                     </div>
@@ -359,14 +359,14 @@ export const Experience: React.FC = () => {
 
                   {/* Modal Footer */}
                   <div className="flex items-center justify-between pt-3 sm:pt-4 mt-3 sm:mt-4 border-t border-dark-border">
-                    <span className="text-xs font-mono text-muted">
+                    <span className="text-xs font-sans text-muted">
                       Verified Industry & Research Credential
                     </span>
                     <a
                       href={selectedCert.certificateUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent-teal text-white hover:bg-accent-teal-hover transition-colors shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-sans font-semibold bg-accent-teal text-white hover:bg-accent-teal-hover transition-colors shadow-sm"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Open Full Resolution</span>

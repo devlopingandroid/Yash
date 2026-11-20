@@ -163,12 +163,12 @@ export const Contact: React.FC = () => {
         >
           <div>
             {/* Live Availability Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-accent-teal/15 text-accent-teal border border-accent-teal/30 mb-4 shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-sans font-semibold bg-accent-teal/15 text-accent-teal border border-accent-teal/30 mb-4 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-accent-teal animate-ping" />
               <span>Available for New Roles & Projects</span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight mb-3">
+            <h3 className="text-2xl sm:text-3xl font-semibold text-primary tracking-tight mb-3">
               Let&apos;s Build Something <span className="text-accent-teal">Great Together</span>
             </h3>
             <p className="text-sm text-muted leading-relaxed">
@@ -194,7 +194,7 @@ export const Contact: React.FC = () => {
                     <h4 className="text-xs font-bold text-primary group-hover:text-accent-teal transition-colors">
                       {card.name}
                     </h4>
-                    <span className="text-[11px] font-mono text-muted">
+                    <span className="text-[11px] font-sans text-muted">
                       {card.handle}
                     </span>
                   </div>
@@ -207,13 +207,13 @@ export const Contact: React.FC = () => {
           {/* Direct Quick Email Action Box */}
           <div className="p-5 rounded-2xl bg-dark-surface/90 border border-accent-teal/30 hover:border-accent-teal/60 transition-colors space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-mono text-accent-teal font-semibold">
+              <div className="flex items-center gap-2 text-xs font-sans text-accent-teal font-semibold">
                 <Mail className="w-4 h-4" />
                 <span>Direct Email Address</span>
               </div>
               <button
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-dark-bg border border-dark-border hover:border-accent-teal text-[11px] font-mono text-muted hover:text-accent-teal transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-dark-bg border border-dark-border hover:border-accent-teal text-[11px] font-sans text-muted hover:text-accent-teal transition-colors"
               >
                 {copiedEmail ? (
                   <>
@@ -230,7 +230,7 @@ export const Contact: React.FC = () => {
             </div>
             <a
               href={`mailto:${personalInfo.email}`}
-              className="block font-mono text-sm sm:text-base font-bold text-primary hover:text-accent-teal transition-colors truncate"
+              className="block font-sans text-sm sm:text-base font-bold text-primary hover:text-accent-teal transition-colors truncate"
             >
               {personalInfo.email}
             </a>
@@ -304,7 +304,7 @@ export const Contact: React.FC = () => {
                   {/* Name & Email Inputs (2 Column on Desktop) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-mono text-muted mb-2">
+                      <label className="block text-xs font-sans text-muted mb-2">
                         Your Name <span className="text-accent-teal">*</span>
                       </label>
                       <input
@@ -319,7 +319,7 @@ export const Contact: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono text-muted mb-2">
+                      <label className="block text-xs font-sans text-muted mb-2">
                         Your Email <span className="text-accent-teal">*</span>
                       </label>
                       <input
@@ -336,7 +336,7 @@ export const Contact: React.FC = () => {
 
                   {/* Subject Input */}
                   <div>
-                    <label className="block text-xs font-mono text-muted mb-2">
+                    <label className="block text-xs font-sans text-muted mb-2">
                       Subject <span className="text-accent-teal">*</span>
                     </label>
                     <input
@@ -352,7 +352,7 @@ export const Contact: React.FC = () => {
 
                   {/* Message Textarea */}
                   <div>
-                    <label className="block text-xs font-mono text-muted mb-2">
+                    <label className="block text-xs font-sans text-muted mb-2">
                       Your Message <span className="text-accent-teal">*</span>
                     </label>
                     <textarea

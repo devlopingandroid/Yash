@@ -23,7 +23,7 @@ export const Blogs: React.FC = () => {
         <SectionBadge title="Articles & Blogs" />
         <a
           href="#blogs"
-          className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm font-semibold text-accent-teal hover:text-accent-teal-hover transition-colors group self-start sm:self-auto"
+          className="inline-flex items-center gap-2 font-sans text-xs sm:text-sm font-semibold text-accent-teal hover:text-accent-teal-hover transition-colors group self-start sm:self-auto"
         >
           <span>View All Blogs</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -57,7 +57,7 @@ export const Blogs: React.FC = () => {
                         {blog.tags.map((tag, tIdx) => (
                           <span
                             key={tIdx}
-                            className="px-2.5 py-1 text-[11px] font-mono font-semibold bg-dark-surface/90 text-accent-teal border border-accent-teal/30 rounded-lg backdrop-blur-md shadow-md"
+                            className="px-2.5 py-1 text-[11px] font-sans font-semibold bg-dark-surface/90 text-accent-teal border border-accent-teal/30 rounded-lg backdrop-blur-md shadow-md"
                           >
                             {tag}
                           </span>
@@ -85,10 +85,10 @@ export const Blogs: React.FC = () => {
                         <div className="p-2.5 rounded-xl bg-accent-teal/15 border border-accent-teal/30">
                           <BookOpen className="w-6 h-6 text-accent-teal" />
                         </div>
-                        <Code2 className="w-5 h-5 text-muted/60 font-mono" />
+                        <Code2 className="w-5 h-5 text-muted/60 font-sans" />
                       </div>
                       <div>
-                        <span className="text-[11px] font-mono text-accent-teal">
+                        <span className="text-[11px] font-sans text-accent-teal">
                           Technical Article
                         </span>
                         <h4 className="font-bold text-base text-primary line-clamp-1 mt-1">
@@ -112,7 +112,7 @@ export const Blogs: React.FC = () => {
 
                 {/* Footer Meta Row: Date, Read Time, & "Read Article ->" */}
                 <div className="px-6 pb-6 pt-0 mt-auto">
-                  <div className="flex items-center justify-between text-xs font-mono text-muted pt-4 border-t border-dark-border/60">
+                  <div className="flex items-center justify-between text-xs font-sans text-muted pt-4 border-t border-dark-border/60">
                     <div className="flex items-center gap-3">
                       <div className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-accent-teal" />

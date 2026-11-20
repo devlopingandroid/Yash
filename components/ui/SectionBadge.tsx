@@ -14,14 +14,14 @@ export const SectionBadge: React.FC<SectionBadgeProps> = ({
   return (
     <div className={`inline-flex items-center gap-3 ${className}`}>
       {number && (
-        <span className="inline-flex items-center justify-center px-2.5 py-1 text-xs font-mono font-semibold text-accent-teal bg-accent-teal/10 border border-accent-teal/20 rounded-md">
+        <span className="inline-flex items-center justify-center px-2.5 py-1 text-xs font-medium text-muted border border-dark-border rounded-md">
           {number}
         </span>
       )}
-      <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-primary">
+      <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-primary">
         {title}
       </h2>
-      <div className="h-[1px] w-24 bg-gradient-to-r from-dark-border to-transparent ml-2 hidden sm:block" />
+      <div className="h-px w-12 bg-dark-border ml-2 hidden sm:block" />
     </div>
   );
 };

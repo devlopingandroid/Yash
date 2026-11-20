@@ -88,7 +88,7 @@ export const ProjectDetail: React.FC = () => {
         <div className="lg:col-span-3 w-full">
           {/* Desktop Vertical Sidebar */}
           <div className="hidden lg:flex flex-col bg-dark-surface/90 border border-dark-border rounded-2xl p-2 space-y-1 shadow-card-subtle">
-            <span className="text-[11px] font-mono text-muted uppercase tracking-wider px-3 py-2">
+            <span className="text-[11px] font-sans text-muted uppercase tracking-wider px-3 py-2">
               Case Study Navigation
             </span>
             {tabsList.map((tab) => {
@@ -140,21 +140,21 @@ export const ProjectDetail: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-dark-border/60">
               <div>
                 <div className="flex items-center gap-3 flex-wrap mb-2">
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl font-semibold text-primary tracking-tight">
                     {project.title}
                   </h3>
                   <div className="flex items-center gap-1.5">
                     {caseStudy.tags.map((tag, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-accent-teal/15 text-accent-teal border border-accent-teal/30"
+                        className="px-2.5 py-0.5 rounded-full text-xs font-sans font-medium bg-accent-teal/15 text-accent-teal border border-accent-teal/30"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
                 </div>
-                <p className="text-xs font-mono text-muted">
+                <p className="text-xs font-sans text-muted">
                   Detailed Architectural & Product Case Study
                 </p>
               </div>
@@ -203,7 +203,7 @@ export const ProjectDetail: React.FC = () => {
 
                     {/* Horizontal Tech-Stack Icon Row */}
                     <div>
-                      <h4 className="text-xs font-mono text-muted uppercase tracking-wider mb-3">
+                      <h4 className="text-xs font-sans text-muted uppercase tracking-wider mb-3">
                         Technologies Used
                       </h4>
                       <div className="flex items-center gap-3 flex-wrap">
@@ -225,7 +225,7 @@ export const ProjectDetail: React.FC = () => {
                           key={idx}
                           className="p-4 rounded-xl bg-dark-bg/80 border border-dark-border text-center flex flex-col justify-center"
                         >
-                          <span className="text-2xl font-extrabold font-mono text-accent-teal">
+                          <span className="text-2xl font-semibold font-sans text-accent-teal">
                             {stat.value}
                           </span>
                           <span className="text-xs font-medium text-muted mt-1">
@@ -252,10 +252,10 @@ export const ProjectDetail: React.FC = () => {
                         />
                         <div className="case-mockup-fallback hidden absolute inset-0 bg-dark-surface flex-col items-center justify-center p-6 text-center border border-dark-border">
                           <Layout className="w-12 h-12 text-accent-teal mb-3" />
-                          <span className="font-mono font-bold text-lg text-primary">
+                          <span className="font-sans font-bold text-lg text-primary">
                             Interactive Budget Dashboard Preview
                           </span>
-                          <span className="text-xs text-muted font-mono mt-1">
+                          <span className="text-xs text-muted font-sans mt-1">
                             Full Stack AI Finance Engine
                           </span>
                         </div>
@@ -276,10 +276,10 @@ export const ProjectDetail: React.FC = () => {
                             <TrendingUp className="w-4 h-4" />
                           </div>
                           <div>
-                            <span className="block text-[11px] font-mono text-muted">
+                            <span className="block text-[11px] font-sans text-muted">
                               Monthly Savings
                             </span>
-                            <span className="block text-sm font-bold font-mono text-accent-teal">
+                            <span className="block text-sm font-bold font-sans text-accent-teal">
                               +$1,240
                             </span>
                           </div>
@@ -301,10 +301,10 @@ export const ProjectDetail: React.FC = () => {
                             <ShieldCheck className="w-4 h-4" />
                           </div>
                           <div>
-                            <span className="block text-[11px] font-mono text-muted">
+                            <span className="block text-[11px] font-sans text-muted">
                               Budget Health
                             </span>
-                            <span className="block text-sm font-bold font-mono text-primary">
+                            <span className="block text-sm font-bold font-sans text-primary">
                               84% (Optimal)
                             </span>
                           </div>
@@ -318,7 +318,7 @@ export const ProjectDetail: React.FC = () => {
                 {activeTab === "problem" && (
                   <div className="space-y-6">
                     <div className="p-5 rounded-2xl bg-dark-bg/80 border border-dark-border">
-                      <h4 className="text-sm font-mono text-accent-teal uppercase tracking-wider mb-2 flex items-center gap-2">
+                      <h4 className="text-sm font-sans text-accent-teal uppercase tracking-wider mb-2 flex items-center gap-2">
                         <AlertTriangle className="w-4 h-4" />
                         Problem Statement
                       </h4>
@@ -328,7 +328,7 @@ export const ProjectDetail: React.FC = () => {
                     </div>
 
                     <div className="p-5 rounded-2xl bg-dark-bg/80 border border-dark-border">
-                      <h4 className="text-sm font-mono text-accent-teal uppercase tracking-wider mb-2">
+                      <h4 className="text-sm font-sans text-accent-teal uppercase tracking-wider mb-2">
                         Target Audience
                       </h4>
                       <p className="text-sm text-muted leading-relaxed">
@@ -337,7 +337,7 @@ export const ProjectDetail: React.FC = () => {
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-mono text-muted uppercase tracking-wider mb-3">
+                      <h4 className="text-sm font-sans text-muted uppercase tracking-wider mb-3">
                         Key Pain Points Solved
                       </h4>
                       <div className="space-y-3">
@@ -374,7 +374,7 @@ export const ProjectDetail: React.FC = () => {
                             {stack.technologies.map((t, tIdx) => (
                               <span
                                 key={tIdx}
-                                className="px-2.5 py-1 rounded-lg text-xs font-mono bg-dark-surface text-primary border border-dark-border"
+                                className="px-2.5 py-1 rounded-lg text-xs font-sans bg-dark-surface text-primary border border-dark-border"
                               >
                                 {t}
                               </span>
@@ -393,7 +393,7 @@ export const ProjectDetail: React.FC = () => {
                 {activeTab === "architecture" && (
                   <div className="space-y-6">
                     <div className="p-5 rounded-2xl bg-dark-bg/80 border border-dark-border">
-                      <h4 className="text-sm font-mono text-accent-teal uppercase tracking-wider mb-2 flex items-center gap-2">
+                      <h4 className="text-sm font-sans text-accent-teal uppercase tracking-wider mb-2 flex items-center gap-2">
                         <Terminal className="w-4 h-4" />
                         System Architecture Summary
                       </h4>
@@ -403,7 +403,7 @@ export const ProjectDetail: React.FC = () => {
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-mono text-muted uppercase tracking-wider mb-3">
+                      <h4 className="text-sm font-sans text-muted uppercase tracking-wider mb-3">
                         Architectural Highlights
                       </h4>
                       <div className="space-y-3">
@@ -470,7 +470,7 @@ export const ProjectDetail: React.FC = () => {
                           />
                           <div className="screen-fallback hidden absolute inset-0 bg-dark-surface flex-col items-center justify-center p-4 text-center">
                             <Code2 className="w-8 h-8 text-accent-teal mb-2" />
-                            <span className="font-mono text-xs font-bold text-primary">
+                            <span className="font-sans text-xs font-bold text-primary">
                               {screen.title}
                             </span>
                           </div>
@@ -497,7 +497,7 @@ export const ProjectDetail: React.FC = () => {
                         <div className="flex items-start gap-3 text-red-400">
                           <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
                           <div>
-                            <span className="block text-xs font-mono font-semibold uppercase text-red-400">
+                            <span className="block text-xs font-sans font-semibold uppercase text-red-400">
                               Challenge #{idx + 1}
                             </span>
                             <p className="text-sm font-semibold text-primary">
@@ -508,7 +508,7 @@ export const ProjectDetail: React.FC = () => {
                         <div className="flex items-start gap-3 text-accent-teal pt-2 border-t border-dark-border/40">
                           <Lightbulb className="w-5 h-5 shrink-0 mt-0.5" />
                           <div>
-                            <span className="block text-xs font-mono font-semibold uppercase text-accent-teal">
+                            <span className="block text-xs font-sans font-semibold uppercase text-accent-teal">
                               Engineering Solution
                             </span>
                             <p className="text-xs text-muted leading-relaxed">
@@ -524,7 +524,7 @@ export const ProjectDetail: React.FC = () => {
                 {/* 8. FUTURE SCOPE TAB */}
                 {activeTab === "future-scope" && (
                   <div className="space-y-4">
-                    <h4 className="text-sm font-mono text-muted uppercase tracking-wider mb-4 flex items-center gap-2">
+                    <h4 className="text-sm font-sans text-muted uppercase tracking-wider mb-4 flex items-center gap-2">
                       <Compass className="w-4 h-4 text-accent-teal" />
                       Future Roadmap & Enhancements
                     </h4>
@@ -534,7 +534,7 @@ export const ProjectDetail: React.FC = () => {
                           key={idx}
                           className="p-4 rounded-xl bg-dark-bg/80 border border-dark-border flex items-center gap-3"
                         >
-                          <div className="w-6 h-6 rounded-full bg-accent-teal/15 text-accent-teal border border-accent-teal/30 flex items-center justify-center font-mono text-xs font-bold">
+                          <div className="w-6 h-6 rounded-full bg-accent-teal/15 text-accent-teal border border-accent-teal/30 flex items-center justify-center font-sans text-xs font-bold">
                             {idx + 1}
                           </div>
                           <span className="text-sm text-primary font-medium">

@@ -159,7 +159,7 @@ export const Skills: React.FC = () => {
       >
         <Card className="p-5 sm:p-6 bg-dark-surface/90 border-dark-border shadow-2xl">
           {/* Outer Header */}
-          <h3 className="text-lg sm:text-xl font-extrabold text-primary tracking-tight mb-5">
+          <h3 className="text-lg sm:text-xl font-semibold text-primary tracking-tight mb-5">
             My Skills
           </h3>
 

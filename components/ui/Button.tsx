@@ -24,11 +24,11 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    "inline-flex items-center justify-center font-medium transition-all duration-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent-teal/50 active:scale-[0.98]";
+    "inline-flex items-center justify-center font-medium transition-colors duration-200 rounded-md focus:outline-none focus:ring-2 focus:ring-accent-teal/50";
 
   const variantStyles = {
     primary:
-      "bg-accent-teal text-white font-semibold hover:bg-accent-teal-hover hover:shadow-teal-glow shadow-sm",
+      "bg-accent-teal text-white font-semibold hover:bg-accent-teal-hover",
     outline:
       "border border-accent-teal/40 text-accent-teal hover:bg-accent-teal/10 hover:border-accent-teal",
     ghost:

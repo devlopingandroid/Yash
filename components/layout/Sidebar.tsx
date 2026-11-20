@@ -1,300 +1,179 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, FileText, Menu, X } from "lucide-react";
 import { navLinks, personalInfo } from "@/data/portfolio-data";
-import { Menu, X, FileDown, Terminal, ArrowRight, FileText } from "lucide-react";
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
-import { SiLeetcode } from "react-icons/si";
 import Button from "@/components/ui/Button";
 import ResumeModal from "@/components/ui/ResumeModal";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 export const Navbar: React.FC = () => {
-  const [activeSection, setActiveSection] = useState<string>("home");
-  const [mobileOpen, setMobileOpen] = useState<boolean>(false);
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState<boolean>(false);
-  const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-
-      const sections = navLinks.map((link) => link.sectionId);
-      const scrollPosition = window.scrollY + 140;
-
-      for (const sectionId of sections) {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
+      const marker = window.scrollY + 120;
+      for (const { sectionId } of navLinks) {
+        const section = document.getElementById(sectionId);
+        if (section && marker >= section.offsetTop && marker < section.offsetTop + section.offsetHeight) {
+          setActiveSection(sectionId);
+          return;
         }
       }
     };
-
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLElement>,
-    sectionId: string
-  ) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const offset = 90;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileOpen]);
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-      setActiveSection(sectionId);
-    }
+  const navigateTo = (event: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    event.preventDefault();
+    setMobileOpen(false);
+    setActiveSection(sectionId);
+    document.getElementById(sectionId)?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    });
+    window.history.replaceState(null, "", `#${sectionId}`);
   };
+
+  const navigation = (mobile = false) => (
+    <nav aria-label={mobile ? "Mobile navigation" : "Main navigation"}>
+      <ul className={mobile ? "grid grid-cols-2 gap-1" : "flex items-center gap-0.5"}>
+        {navLinks.map(({ label, href, sectionId }) => (
+          <li key={sectionId}>
+            <a
+              href={href}
+              onClick={(event) => navigateTo(event, sectionId)}
+              aria-current={activeSection === sectionId ? "location" : undefined}
+              className={`inline-flex min-h-10 items-center rounded-md px-2.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal focus-visible:ring-offset-2 focus-visible:ring-offset-dark-bg ${
+                activeSection === sectionId
+                  ? "text-accent-teal"
+                  : "text-muted hover:bg-dark-surface hover:text-primary"
+              } ${mobile ? "w-full px-3" : "whitespace-nowrap"}`}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 
   return (
     <>
-      {/* Top Sticky Header */}
-      <header
-        className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-white/85 dark:bg-[#0F0E0C]/85 backdrop-blur-xl border-b border-stone-200/70 dark:border-stone-800/70 shadow-sm py-3"
-            : "bg-white/70 dark:bg-[#0F0E0C]/70 backdrop-blur-md border-b border-stone-200/40 dark:border-stone-800/40 py-4"
-        }`}
-      >
-        <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-14 xl:px-20 flex items-center justify-between gap-4">
-          {/* Left Brand: Name */}
-          <div className="flex-1 flex items-center">
-            <a
-              href="#home"
-              onClick={(e) => handleNavClick(e, "home")}
-              className="flex items-center group shrink-0"
-            >
-              <div>
-                <h1 className="font-extrabold text-base sm:text-lg text-primary leading-tight tracking-tight">
-                  Yash <span className="text-accent-teal">Goel</span>
-                </h1>
-                <p className="text-[11px] font-mono text-muted flex items-center gap-1">
-                  <Terminal className="w-3 h-3 text-accent-teal" /> Software Eng.
-                </p>
-              </div>
-            </a>
-          </div>
+      <header className="sticky top-0 z-50 border-b border-dark-border bg-dark-bg/95 backdrop-blur-sm">
+        <div className="mx-auto flex min-h-[68px] w-full max-w-[1536px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-14 xl:px-20">
+          <a
+            href="#home"
+            onClick={(event) => navigateTo(event, "home")}
+            aria-label={`${personalInfo.name}, home`}
+            className="shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal"
+          >
+            <span className="block text-[15px] font-semibold tracking-tight text-primary">{personalInfo.name}</span>
+            <span className="block text-[11px] text-muted">{personalInfo.role}</span>
+          </a>
 
-          {/* Desktop Center Navigation Links with Modern Sliding Pill */}
-          <nav className="hidden xl:flex items-center justify-center gap-1 bg-stone-100/70 dark:bg-stone-900/60 p-1.5 rounded-2xl border border-stone-200/70 dark:border-stone-800/80 backdrop-blur-xl shrink-0">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.sectionId;
-              return (
-                <a
-                  key={link.sectionId}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.sectionId)}
-                  className={`relative px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors duration-200 ${
-                    isActive
-                      ? "text-accent-teal font-bold"
-                      : "text-muted hover:text-primary hover:bg-stone-200/40 dark:hover:bg-stone-800/40"
-                  }`}
-                >
-                  {/* Sliding Elevated Active Pill */}
-                  {isActive && (
-                    <motion.div
-                      layoutId="navbarActivePill"
-                      className="absolute inset-0 bg-white dark:bg-stone-800 border border-stone-200/90 dark:border-stone-700/80 rounded-xl shadow-sm"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                    />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
-                </a>
-              );
-            })}
-          </nav>
+          <div className="hidden xl:block">{navigation()}</div>
 
-          {/* Right Action Buttons */}
-          <div className="flex-1 hidden sm:flex items-center justify-end gap-3 shrink-0">
-            {/* Theme Toggle */}
+          <div className="hidden shrink-0 items-center gap-2 xl:flex">
             <ThemeToggle />
-
-            {/* Resume Button */}
             <Button
               onClick={() => setIsResumeModalOpen(true)}
-              variant="outline"
+              variant="ghost"
               size="sm"
-              className="text-xs px-3.5 py-1.5 bg-white/80 dark:bg-stone-900/80 border-stone-200/90 dark:border-stone-800 text-stone-700 dark:text-stone-300 hover:text-accent-teal hover:border-accent-teal/40 shadow-sm font-semibold flex items-center gap-1.5"
-              icon={<FileText className="w-3.5 h-3.5 text-accent-teal" />}
+              className="rounded-md px-3 text-[13px]"
+              icon={<FileText className="h-4 w-4" />}
             >
               Resume
             </Button>
-
-            {/* Let's Talk CTA */}
-            <Button
+            <a
               href="#contact"
-              onClick={(e) => handleNavClick(e, "contact")}
-              variant="primary"
-              size="sm"
-              className="text-xs uppercase tracking-wider px-4 py-2 bg-[#EA580C] hover:bg-[#C2410C] text-white font-extrabold shadow-sm shadow-orange-500/25 border-none rounded-xl flex items-center gap-1.5"
-              icon={<ArrowRight className="w-3.5 h-3.5" />}
-              iconPosition="right"
+              onClick={(event) => navigateTo(event, "contact")}
+              className="inline-flex min-h-10 items-center gap-2 rounded-md bg-accent-teal px-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-accent-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal focus-visible:ring-offset-2 focus-visible:ring-offset-dark-bg"
             >
-              Let&apos;s Talk
-            </Button>
+              Contact <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
 
-          {/* Mobile Controls: Theme Toggle & Hamburger Menu Button */}
           <div className="flex items-center gap-2 xl:hidden">
             <ThemeToggle />
             <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="p-2.5 rounded-xl bg-dark-surface border border-dark-border text-primary hover:text-accent-teal focus:outline-none transition-colors"
-              aria-label="Toggle Navigation Menu"
+              type="button"
+              onClick={() => setMobileOpen((open) => !open)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-dark-border text-primary transition-colors hover:bg-dark-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal"
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
             >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Sliding Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <>
-            <motion.div
+            <motion.button
+              type="button"
+              aria-label="Close navigation menu"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="xl:hidden fixed inset-0 bg-dark-bg/80 backdrop-blur-md z-40"
+              className="fixed inset-0 z-40 cursor-default bg-black/40 xl:hidden"
             />
-
-            <motion.aside
-              initial={{ y: "-100%", opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: "-100%", opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="xl:hidden fixed top-16 left-0 right-0 bg-dark-surface border-b border-dark-border z-50 p-6 shadow-2xl rounded-b-3xl"
+            <motion.div
+              id="mobile-navigation"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.16 }}
+              className="fixed left-0 right-0 top-[68px] z-50 border-b border-dark-border bg-dark-bg px-4 pb-5 pt-3 shadow-lg sm:px-8 xl:hidden"
             >
-              <nav className="grid grid-cols-2 gap-2 mb-6">
-                {navLinks.map((link) => {
-                  const isActive = activeSection === link.sectionId;
-                  return (
-                    <a
-                      key={link.sectionId}
-                      href={link.href}
-                      onClick={(e) => handleNavClick(e, link.sectionId)}
-                      className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl font-medium text-xs transition-all ${
-                        isActive
-                          ? "bg-accent-teal/20 text-accent-teal border border-accent-teal/40 font-bold"
-                          : "text-muted hover:text-primary hover:bg-dark-bg/50"
-                      }`}
-                    >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          isActive ? "bg-accent-teal shadow-teal-glow" : "bg-dark-border"
-                        }`}
-                      />
-                      <span>{link.label}</span>
-                    </a>
-                  );
-                })}
-              </nav>
-
-              <div className="pt-4 border-t border-dark-border space-y-4">
-                <div className="grid grid-cols-2 gap-2">
-                  <Button
-                    onClick={() => {
-                      setMobileOpen(false);
-                      setIsResumeModalOpen(true);
-                    }}
-                    variant="outline"
-                    size="sm"
-                    className="w-full justify-center text-xs font-semibold"
-                    icon={<FileText className="w-3.5 h-3.5 text-accent-teal" />}
-                  >
-                    Resume
-                  </Button>
-
-                  <Button
-                    href={personalInfo.resumeUrl}
-                    download="Yash_Goel.pdf"
-                    target="_blank"
-                    variant="primary"
-                    size="sm"
-                    className="w-full justify-center text-xs"
-                    icon={<FileDown className="w-3.5 h-3.5" />}
-                  >
-                    Download
-                  </Button>
-                </div>
-
-                <div className="flex items-center justify-center">
-                  <ThemeToggle showLabel={true} className="w-full justify-center py-2" />
-                </div>
-
-                <div className="flex items-center justify-center gap-4 text-muted">
-                  <a
-                    href={personalInfo.socialLinks.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-dark-bg border border-dark-border hover:text-accent-teal transition-colors"
-                  >
-                    <FaGithub className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={personalInfo.socialLinks.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-dark-bg border border-dark-border hover:text-accent-teal transition-colors"
-                  >
-                    <FaLinkedin className="w-4 h-4" />
-                  </a>
-                  {personalInfo.socialLinks.leetcode && (
-                    <a
-                      href={personalInfo.socialLinks.leetcode}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2.5 rounded-xl bg-dark-bg border border-dark-border hover:text-[#FFA116] transition-colors"
-                      aria-label="LeetCode"
-                    >
-                      <SiLeetcode className="w-4 h-4" />
-                    </a>
-                  )}
-                  <a
-                    href={personalInfo.socialLinks.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-dark-bg border border-dark-border hover:text-accent-teal transition-colors"
-                  >
-                    <FaXTwitter className="w-4 h-4" />
-                  </a>
-                </div>
+              {navigation(true)}
+              <div className="mt-3 flex gap-2 border-t border-dark-border pt-4">
+                <Button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setIsResumeModalOpen(true);
+                  }}
+                  variant="outline"
+                  size="sm"
+                  className="min-h-10 flex-1 rounded-md"
+                  icon={<FileText className="h-4 w-4" />}
+                >
+                  Resume
+                </Button>
+                <a
+                  href="#contact"
+                  onClick={(event) => navigateTo(event, "contact")}
+                  className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-md bg-accent-teal px-3 text-sm font-semibold text-white hover:bg-accent-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal"
+                >
+                  Contact <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
-            </motion.aside>
+            </motion.div>
           </>
         )}
       </AnimatePresence>
 
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={() => setIsResumeModalOpen(false)}
-      />
+      <ResumeModal isOpen={isResumeModalOpen} onClose={() => setIsResumeModalOpen(false)} />
     </>
   );
 };
 
 export default Navbar;
-

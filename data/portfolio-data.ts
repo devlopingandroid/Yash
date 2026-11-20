@@ -270,16 +270,16 @@ export interface JourneyMilestone {
 }
 
 export const aboutData = {
-  heading: "Building Scalable Systems & Solving Real Problems",
+  heading: "I build backend-first full-stack systems that ship.",
   paragraphs: [
-    "I'm a prefinal-year Computer Science undergrad at VIPS Delhi. I’ve always been driven by a curiosity for how systems operate beneath the surface, which led me down the path of backend architecture, full-stack engineering, and distributed systems.",
-    "Over the course of my journey, I've had the opportunity to build software in diverse settings—from developing defense research expenditure platforms at DRDO SSPL and processing biosensor data pipelines at IIIT Delhi, to architecting civic grievance systems at Infosys Springboard.",
+    "Prefinal-year undergrad at VIPS Delhi. I specialise in Java/Spring Boot and the MERN stack — designing REST APIs, writing clean service layers, and wiring databases that hold up at scale.",
+    "Three production internships gave me the reps: a civic grievance portal at Infosys Springboard (Spring Boot + Angular), a defence expenditure platform at DRDO SSPL (Spring Boot + MySQL), and biosensor data pipelines at IIIT Delhi (Python + NumPy). Same core loop every time — model the domain, build the API, hook up the frontend, ship it.",
   ],
   traits: [
-    { id: "skill-1", label: "Backend Systems", iconName: "Server" },
-    { id: "skill-2", label: "Full-Stack Development", iconName: "Rocket" },
-    { id: "skill-3", label: "Data Structures & Algos", iconName: "Terminal" },
-    { id: "skill-4", label: "Applied AI & Research", iconName: "Brain" }
+    { id: "skill-1", label: "Backend & APIs", iconName: "Server" },
+    { id: "skill-2", label: "Full-Stack Apps", iconName: "Rocket" },
+    { id: "skill-3", label: "DSA & Problem Solving", iconName: "Terminal" },
+    { id: "skill-4", label: "Databases & DevOps", iconName: "Database" }
   ] as TraitItem[],
   stats: [
     { id: "astat-1", number: "3", label: "Internships Completed" },
@@ -288,8 +288,8 @@ export const aboutData = {
     { id: "astat-4", number: "4", label: "Published Patents", isHighlight: true }
   ] as AboutStat[],
   recruiterHooks: [
-    { icon: "Trophy", title: "Qualcomm Multiverse Winner", desc: "Snapdragon AI & IoT Hardware Bot" },
-    { icon: "Rocket", title: "Gemini Student Ambassador 2026", desc: "Google Campus AI Face" },
+    { icon: "Trophy", title: "Qualcomm Multiverse Winner", desc: "Snapdragon Edge Computing Bot" },
+    { icon: "Rocket", title: "Gemini Student Ambassador 2026", desc: "Google Campus Developer Lead" },
     { icon: "Award", title: "4 Published Technical Patents", desc: "IoT Sensors & Hardware Telemetry" },
     { icon: "Code", title: "150+ LeetCode Solved", desc: "Data Structures & Algorithms" },
   ]
@@ -383,7 +383,6 @@ export const heroStats: StatItem[] = [
 
 export const navLinks: NavLink[] = [
   { label: "Home", href: "#home", sectionId: "home" },
-  { label: "About", href: "#about", sectionId: "about" },
   { label: "Achievements", href: "#achievements", sectionId: "achievements" },
   { label: "Skills", href: "#skills", sectionId: "skills" },
   { label: "Experience", href: "#experience", sectionId: "experience" },

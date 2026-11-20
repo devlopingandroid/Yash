@@ -1,6 +1,5 @@
 import Navbar from "@/components/layout/Sidebar";
 import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
 import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
@@ -23,9 +22,7 @@ export default function Home() {
             <Hero />
           </Section3DWrapper>
 
-          <Section3DWrapper>
-            <About />
-          </Section3DWrapper>
+          {/* About section omitted for now */}
 
           <Section3DWrapper>
             <Achievements />
