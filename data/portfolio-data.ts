@@ -601,7 +601,7 @@ export const projectsData: Project[] = fixAssets([
     tag: "Android Career Prep",
     description: "Installable Android prototype for skill assessment, targeted practice, revision, company preparation, job targeting, and resume rating.",
     techBadges: ["React Native", "Expo", "TypeScript", "SQLite", "FastAPI"],
-    image: "/projects/skillforge-video-frame.jpg",
+    image: "/projects/skillforge-screenshot.png",
     githubUrl: "https://github.com/devlopingandroid/SkillForge",
     liveUrl: "https://drive.google.com/file/d/15FIUd890GXj2QQ94vY0hK1tIsCbR-JOF/view?usp=drive_link",
     featured: true,

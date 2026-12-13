@@ -1601,7 +1601,7 @@ exports.createMedia = async (req, res) => {
     "teamSize": "Solo project",
     "projectType": "Installable Android prototype",
     "status": "APK and demo available",
-    "heroImage": "/projects/skillforge-video-frame.jpg",
+    "heroImage": "/projects/skillforge-screenshot.png",
     "githubUrl": "https://github.com/devlopingandroid/SkillForge",
     "liveUrl": "https://drive.google.com/file/d/15FIUd890GXj2QQ94vY0hK1tIsCbR-JOF/view?usp=drive_link",
     "docUrl": "https://github.com/devlopingandroid/SkillForge#readme",
@@ -1994,7 +1994,7 @@ exports.createMedia = async (req, res) => {
         "id": "gal-1",
         "title": "SkillForge preview",
         "viewType": "Mobile Views",
-        "image": "/projects/skillforge-video-frame.jpg",
+        "image": "/projects/skillforge-screenshot.png",
         "caption": "Project preview; see the demo for the Android workflow."
       }
     ],
