@@ -172,11 +172,11 @@ export const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({ project }) => {
           </div>
 
           <div className="text-xs font-mono text-muted bg-dark-surface px-4 py-1 rounded-md border border-dark-border/60 truncate max-w-sm">
-            https://{project.slug}.case-study.dev
+            {project.slug === "skillforge" ? "Android prototype" : `${project.slug} case study`}
           </div>
 
           <div className="text-[11px] font-mono text-accent-teal hidden sm:block">
-            Production Release
+            {project.slug === "skillforge" ? "Preview APK" : "Production Release"}
           </div>
         </div>
 
@@ -205,7 +205,7 @@ export const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({ project }) => {
             <div className="hidden sm:flex items-center gap-2 bg-dark-surface/90 backdrop-blur-md border border-dark-border/80 px-4 py-2.5 rounded-xl shadow-lg">
               <ShieldCheck className="w-4 h-4 text-accent-teal" />
               <span className="text-xs font-mono text-primary font-medium">
-                Verified Engineering Case Study
+                {project.slug === "skillforge" ? "Android Prototype Case Study" : "Engineering Case Study"}
               </span>
             </div>
           </div>
