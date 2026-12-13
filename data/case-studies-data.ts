@@ -1592,632 +1592,416 @@ exports.createMedia = async (req, res) => {
   },
 
   skillforge: {
-    slug: "skillforge",
-    id: "proj-skillforge",
-    title: "SkillForge",
-    tagline: "AI-Powered Career Preparation & Developer Mentorship Platform (Prototype & Working Demo)",
-    category: "Full Stack / AI & Career Intelligence / EdTech",
-    duration: "Personal AI Project",
-    teamSize: "Solo AI Project",
-    projectType: "Functional Prototype / Demo Version",
-    status: "Working Video Demo",
-    heroImage: "/projects/skillforge.png",
-    githubUrl: "https://github.com/devlopingandroid/SkillForge-AI",
-    liveUrl: "https://drive.google.com/file/d/16XBSGHRMePketYUAwlzTM_qGO98CUzCW/view?usp=drive_link",
-    docUrl: "https://github.com/devlopingandroid#readme",
-    quickStats: {
-      duration: "Personal Project",
-      teamSize: "1 Engineer",
-      projectType: "AI Career Prep",
-      status: "Working Prototype Demo",
-      techStackCount: 10,
-      featuresCount: 8,
+    "slug": "skillforge",
+    "id": "proj-skillforge",
+    "title": "SkillForge",
+    "tagline": "Android career preparation prototype with offline practice and optional AI interview support",
+    "category": "Android / EdTech",
+    "duration": "Personal project",
+    "teamSize": "Solo project",
+    "projectType": "Installable Android prototype",
+    "status": "APK and demo available",
+    "heroImage": "/projects/skillforge.png",
+    "githubUrl": "https://github.com/devlopingandroid/SkillForge",
+    "liveUrl": "https://drive.google.com/file/d/11YlxuklT8L0INn7hA0lykifF24dW8c7A/view?usp=sharing",
+    "docUrl": "https://github.com/devlopingandroid/SkillForge#readme",
+    "quickStats": {
+      "duration": "Personal project",
+      "teamSize": "1 developer",
+      "projectType": "Android prototype",
+      "status": "Installable APK",
+      "techStackCount": 5,
+      "featuresCount": 6
     },
-    overview: {
-      whatIsIt: "SkillForge is an AI-powered career preparation platform designed to help aspiring software engineers prepare for technical interviews, improve coding skills, analyze resumes, and identify skill gaps using intelligent recommendations. The project was built as a functional prototype and demonstrated through a working video showcasing the complete end-to-end workflow.",
-      whyCreated: "While preparing for internships and software engineering opportunities, I noticed a common challenge faced by students: resume feedback is generic, interview preparation is unstructured, coding practice platforms provide the same questions to everyone, and career guidance is disconnected from an individual's profile.",
-      targetAudience: "Students, bootcamp graduates, and aspiring software engineers seeking a personalized preparation experience rather than one-size-fits-all roadmaps.",
-      problemSolved: "Transforms fragmented career preparation into an intelligent AI mentorship journey that analyzes resumes, maps skill gaps, and generates company-specific coding practice tailored to target roles.",
-      pillars: [
+    "overview": {
+      "whatIsIt": "SkillForge connects skill assessment, targeted practice, revision, company preparation, job targeting, and resume content rating in an installable Android prototype. It uses React Native/Expo, TypeScript, offline SQLite, and a custom Python/FastAPI backend. Gemini interview support is optional; live AI validation is pending.",
+      "whyCreated": "Career preparation often involves separate tools for practice, company research, job searches, and resume feedback.",
+      "targetAudience": "Students and early-career developers preparing for software roles.",
+      "problemSolved": "Connects assessment, practice, review, and career tools in one prototype.",
+      "pillars": [
         {
-          title: "Intelligent Resume Analysis",
-          description: "Automated extraction and skill gap identification evaluating strengths, weaknesses, and role alignment.",
-          icon: "Brain",
+          "title": "Offline learning",
+          "description": "Assessment, practice, revision, and progress use local SQLite.",
+          "icon": "Database"
         },
         {
-          title: "Company-Specific Practice",
-          description: "Intelligent coding question recommendations filtered by company name, difficulty level, tech stack, and target role.",
-          icon: "Terminal",
+          "title": "Company preparation",
+          "description": "23,297 company-question records were consolidated into 1,741 unique coding problems.",
+          "icon": "Terminal"
         },
         {
-          title: "Personalized AI Career Coach",
-          description: "Dynamic learning paths and interview preparation strategies that adapt continuously to user profile progress.",
-          icon: "TrendingUp",
-        },
-      ],
+          "title": "Career tools",
+          "description": "Job targeting and resume content rating sit alongside practice.",
+          "icon": "Briefcase"
+        }
+      ]
     },
-    problemAnalysis: {
-      observedIssue: "Most existing career platforms focus on only one aspect of preparation (generic resume templates or static coding lists) rather than providing a unified, personalized preparation experience.",
-      painPoints: [
+    "problemAnalysis": {
+      "observedIssue": "Preparation and career tools are often scattered across services.",
+      "painPoints": [
         {
-          title: "Generic Resume Feedback",
-          pain: "Existing tools provide superficial formatting checks without deep technical skill evaluation or role-specific ATS optimization.",
-          impact: "Students submit sub-optimal resumes with low recruiter interview conversion rates.",
-        },
-        {
-          title: "Unstructured Interview Preparation",
-          pain: "Learners lack clear company-tailored roadmaps and waste weeks studying irrelevant topics.",
-          impact: "Overwhelming preparation anxiety and low technical interview pass rates.",
-        },
-        {
-          title: "One-Size-Fits-All Coding Practice",
-          pain: "Platforms present identical question sequences to everyone regardless of existing skill levels or target company interview formats.",
-          impact: "Inefficient practice that fails to address specific individual skill gaps.",
-        },
+          "title": "Disconnected practice",
+          "pain": "Assessment results may not lead to focused follow-up.",
+          "impact": "Learners can lose track of what to review."
+        }
       ],
-      existingGaps: [
+      "existingGaps": [
         {
-          flaw: "Disconnected Career Guidance",
-          description: "Career advice is generic and completely disconnected from the student's actual resume, projects, and target role.",
-        },
-        {
-          flaw: "Static Question Catalogs",
-          description: "Coding websites lack intelligent filtering based on target company interview patterns (e.g. Google vs Amazon vs Startups).",
-        },
-        {
-          flaw: "Zero Skill Gap Mapping",
-          description: "Traditional platforms fail to identify what skills a candidate is missing for their dream role.",
-        },
+          "flaw": "Fragmented workflow",
+          "description": "Practice, revision, jobs, and resume feedback are often separate."
+        }
       ],
-      preDevResearch: [
-        "Collected and organized extensive industry interview preparation data, company question patterns, and role requirement rubrics.",
-        "Analyzed ATS parsing criteria and technical keyword extraction heuristics across 100+ software engineering job descriptions.",
-        "Surveyed student peers preparing for tech internships regarding their biggest preparation roadblocks and resume feedback needs.",
+      "preDevResearch": [
+        "Consolidated 23,297 company-question records into 1,741 unique coding problems."
       ],
-      validatedAssumptions: [
-        "Personalized question recommendations based on target company and role increase preparation efficiency by over 3.5x.",
-        "Highlighting specific missing skills on a resume provides immediate actionable clarity for project building.",
-        "A functional prototype video demo effectively validates user workflows before full-scale commercial release.",
-      ],
+      "validatedAssumptions": [
+        "The prototype demonstrates the workflow; independent user-outcome validation remains pending."
+      ]
     },
-    solutionApproach: {
-      methodology: "SkillForge was designed as a personalized AI career coach. Instead of offering generic preparation resources, the platform adapts recommendations based on user profiles and career goals.",
-      techRationale: [
+    "solutionApproach": {
+      "methodology": "Built an Android-first prototype that connects learning and career tasks, then packaged it as an APK.",
+      "techRationale": [
         {
-          technology: "Next.js 14 + TypeScript",
-          alternativeConsidered: "Plain React SPA",
-          reasonForChoice: "Server-side rendering, robust file-based routing for career modules, and strict type safety across candidate profile schemas.",
+          "technology": "React Native/Expo",
+          "alternativeConsidered": "Web-only interface",
+          "reasonForChoice": "Provides an installable Android interface."
         },
         {
-          technology: "Tailwind CSS",
-          alternativeConsidered: "Component UI Kits",
-          reasonForChoice: "Custom dark theme styling matching developer tool aesthetics with zero runtime CSS overhead.",
+          "technology": "SQLite",
+          "alternativeConsidered": "Remote-only storage",
+          "reasonForChoice": "Keeps learning progress available offline."
         },
         {
-          technology: "Supabase Backend",
-          alternativeConsidered: "Custom Express + PostgreSQL Server",
-          reasonForChoice: "Rapid backend infrastructure providing PostgreSQL persistence, authentication, storage for resumes, and Row-Level Security (RLS).",
-        },
-        {
-          technology: "AI Pipeline & Recommendation Engine",
-          alternativeConsidered: "Static Rule-Based Filter",
-          reasonForChoice: "Intelligent natural language resume parsing, skill gap identification, and multi-factor question recommendation logic.",
-        },
+          "technology": "FastAPI",
+          "alternativeConsidered": "Client-only processing",
+          "reasonForChoice": "Supports account, resume PDF, and optional interview AI workflows."
+        }
       ],
-      systemEvolution: [
+      "systemEvolution": [
         {
-          phase: "v1.0 Data Ingestion & Taxonomy",
-          title: "Dataset Collection & Structuring",
-          description: "Collected, cleaned, filtered, and categorized large volumes of interview preparation data and question sets.",
+          "phase": "Learning",
+          "title": "Assessment and revision",
+          "description": "Built assessment, targeted practice, review, and progress."
         },
         {
-          phase: "v2.0 AI Resume Engine & Recommendations",
-          title: "Resume Analysis & Scoring Algorithm",
-          description: "Built the resume parsing pipeline, skill gap identifier, and multi-variable question recommendation logic.",
+          "phase": "Career",
+          "title": "Company and job tools",
+          "description": "Added coding catalog, job targeting, and resume rating."
         },
         {
-          phase: "v3.0 Functional Prototype & Video Demo",
-          title: "Next.js UI & Supabase Integration",
-          description: "Connected the Next.js frontend with Supabase backend and produced a complete working video demonstration.",
-        },
+          "phase": "Delivery",
+          "title": "Android build",
+          "description": "Produced a preview APK and demo."
+        }
       ],
-      uxStrategy: [
+      "uxStrategy": [
         {
-          aspect: "Resume Upload & Instant Diagnostic",
-          implementation: "Seamless drag-and-drop PDF upload with immediate visual skill breakdown and strength/weakness indicators.",
-        },
-        {
-          aspect: "Targeted Question Generator",
-          implementation: "Multi-filter selector for Company Name, Difficulty Level, Tech Stack, Interview Type, and Target Role.",
-        },
-        {
-          aspect: "Personalized Preparation Roadmap",
-          implementation: "Interactive progress checklist guiding the candidate step-by-step through their tailored interview strategy.",
-        },
-      ],
+          "aspect": "Connected flow",
+          "implementation": "Links assessment, practice, revision, and progress."
+        }
+      ]
     },
-    architecture: {
-      summary: "SkillForge features a modern Jamstack architecture pairing a Next.js frontend with a Supabase backend and an intelligent AI processing pipeline for resume analysis and question recommendations.",
-      layers: [
+    "architecture": {
+      "summary": "React Native/Expo and TypeScript run the Android interface; SQLite stores offline learning progress. FastAPI provides account and resume services, with optional Gemini interview endpoints.",
+      "layers": [
         {
-          id: "frontend-layer",
-          title: "Next.js Frontend Client",
-          subtitle: "App Router & UI",
-          tech: ["Next.js 14", "TypeScript", "Tailwind CSS", "Lucide Icons"],
-          description: "Responsive interface featuring resume upload dropzones, AI diagnostic dashboards, and company-specific question exploration.",
-          icon: "Layout",
+          "id": "app",
+          "title": "Android app",
+          "subtitle": "React Native/Expo",
+          "tech": [
+            "React Native",
+            "Expo",
+            "TypeScript"
+          ],
+          "description": "Learning and career screens.",
+          "icon": "Layout"
         },
         {
-          id: "ai-pipeline-layer",
-          title: "AI Processing & Recommendation Engine",
-          subtitle: "Core Intelligence Layer",
-          tech: ["Resume Analysis Engine", "Recommendation System", "Data Filtering Pipeline", "Personalized Learning Logic"],
-          description: "Extracts technical competencies, evaluates role alignment, identifies skill gaps, and generates company-tailored practice.",
-          icon: "Brain",
+          "id": "storage",
+          "title": "Local storage",
+          "subtitle": "SQLite",
+          "tech": [
+            "SQLite"
+          ],
+          "description": "Offline attempts and review history.",
+          "icon": "Database"
         },
         {
-          id: "backend-layer",
-          title: "Supabase Backend Tier",
-          subtitle: "Auth, Database & Storage",
-          tech: ["Supabase PostgreSQL", "Supabase Auth", "Supabase Storage", "Row-Level Security (RLS)"],
-          description: "Secure storage for encrypted resumes, candidate profiles, question taxonomies, and user preparation roadmaps.",
-          icon: "Database",
-        },
-        {
-          id: "dataset-layer",
-          title: "Interview Data Knowledge Base",
-          subtitle: "Structured Preparation Corpus",
-          tech: ["Categorized Question Bank", "Company Tag Index", "Skill Requirement Matrix"],
-          description: "Cleaned and structured dataset mapping technical interview questions across companies, roles, and difficulty tiers.",
-          icon: "Server",
-        },
+          "id": "backend",
+          "title": "Backend",
+          "subtitle": "Python/FastAPI",
+          "tech": [
+            "Python",
+            "FastAPI"
+          ],
+          "description": "Authentication, PDF extraction, and optional Gemini integration.",
+          "icon": "Server"
+        }
       ],
-      dataFlow: [
+      "dataFlow": [
         {
-          step: 1,
-          actor: "Candidate",
-          action: "Uploads Resume & Selects Target Role",
-          detail: "Candidate uploads PDF resume and specifies target company (e.g. Google) and role (e.g. Full Stack Engineer).",
+          "step": 1,
+          "actor": "Learner",
+          "action": "Completes assessment",
+          "detail": "The app identifies concepts for targeted practice."
         },
         {
-          step: 2,
-          actor: "Supabase Storage & Auth",
-          action: "Secure Upload & Metadata Association",
-          detail: "Resume is stored in Supabase private bucket protected by RLS; document payload is dispatched to the analysis engine.",
+          "step": 2,
+          "actor": "Android app",
+          "action": "Stores progress",
+          "detail": "SQLite persists local attempts and review history."
         },
         {
-          step: 3,
-          actor: "Resume Analysis Engine",
-          action: "Competency Extraction & Skill Gap Mapping",
-          detail: "AI pipeline parses technical keywords, compares candidate skills against target role rubrics, and identifies missing competencies.",
-        },
-        {
-          step: 4,
-          actor: "Question Recommendation Engine",
-          action: "Company-Specific Filtering & Generation",
-          detail: "Filters question dataset based on Company Name, Difficulty, Tech Stack, and detected skill gaps to build a personalized roadmap.",
-        },
-        {
-          step: 5,
-          actor: "Next.js Dashboard",
-          action: "Interactive Career Guidance Display",
-          detail: "Candidate receives personalized learning paths, interview prep strategies, and targeted coding practice in a unified view.",
-        },
-      ],
-      codeSnippet: {
-        title: "Company-Specific Coding Question Recommendation Logic",
-        filename: "lib/recommendationEngine.ts",
-        language: "typescript",
-        code: `import { createClient } from "@supabase/supabase-js";
-
-interface RecommendationFilter {
-  companyName: string;
-  difficulty: "Easy" | "Medium" | "Hard";
-  techStack: string[];
-  interviewType: "DSA" | "System Design" | "Domain-Specific";
-  targetRole: string;
-  identifiedSkillGaps: string[];
-}
-
-export async function getPersonalizedQuestions(
-  supabase: any,
-  filter: RecommendationFilter
-) {
-  // Query Supabase with company, role, and skill-gap matching
-  let query = supabase
-    .from("interview_questions")
-    .select("id, title, difficulty, company_tags, tech_stack, interview_type, problem_url")
-    .contains("company_tags", [filter.companyName.toLowerCase()])
-    .eq("interview_type", filter.interviewType);
-
-  if (filter.difficulty) {
-    query = query.eq("difficulty", filter.difficulty);
-  }
-
-  const { data: questions, error } = await query;
-  if (error) throw error;
-
-  // Rank questions prioritizing candidate's identified skill gaps
-  return questions.sort((a: any, b: any) => {
-    const aRelevance = a.tech_stack.filter((t: string) =>
-      filter.identifiedSkillGaps.includes(t)
-    ).length;
-    const bRelevance = b.tech_stack.filter((t: string) =>
-      filter.identifiedSkillGaps.includes(t)
-    ).length;
-    return bRelevance - aRelevance;
-  });
-}`,
-      },
+          "step": 3,
+          "actor": "Backend",
+          "action": "Handles optional services",
+          "detail": "FastAPI supports accounts, resumes, and configured interview AI."
+        }
+      ]
     },
-    techStack: [
+    "techStack": [
       {
-        category: "Frontend",
-        iconKey: "SiNextdotjs",
-        technologies: [
+        "category": "Frontend",
+        "iconKey": "SiReact",
+        "technologies": [
           {
-            name: "Next.js 14",
-            role: "App Router & Frontend Framework",
-            whyChosen: "High-performance React framework with server-side rendering and intuitive file routing.",
-            color: "#FFFFFF",
+            "name": "React Native/Expo",
+            "role": "Android interface",
+            "whyChosen": "Installable mobile UI."
           },
           {
-            name: "TypeScript",
-            role: "Strict Static Typing",
-            whyChosen: "Guarantees type consistency across candidate profile objects and recommendation payloads.",
-            color: "#3178C6",
-          },
-          {
-            name: "Tailwind CSS",
-            role: "Utility Styling & Design System",
-            whyChosen: "Fast, flexible styling with dark-mode tokens tailored to developer workflows.",
-            color: "#06B6D4",
-          },
-        ],
+            "name": "TypeScript",
+            "role": "Application logic",
+            "whyChosen": "Typed app code."
+          }
+        ]
       },
       {
-        category: "Backend",
-        iconKey: "SiSupabase",
-        technologies: [
+        "category": "Backend",
+        "iconKey": "SiPython",
+        "technologies": [
           {
-            name: "Supabase",
-            role: "Backend-as-a-Service",
-            whyChosen: "Managed PostgreSQL database, built-in authentication, secure resume object storage, and real-time capabilities.",
-            color: "#3ECF8E",
-          },
-        ],
+            "name": "Python/FastAPI",
+            "role": "Custom API",
+            "whyChosen": "Account, resume, and optional interview services."
+          }
+        ]
       },
       {
-        category: "Database",
-        iconKey: "SiPostgresql",
-        technologies: [
+        "category": "Database",
+        "iconKey": "Database",
+        "technologies": [
           {
-            name: "Supabase PostgreSQL",
-            role: "Relational Persistence",
-            whyChosen: "Structured storage for question taxonomies, user profiles, resume metadata, and preparation roadmaps.",
-            color: "#4169E1",
-          },
-          {
-            name: "Row-Level Security (RLS)",
-            role: "Data Access Protection",
-            whyChosen: "Enforces strict database-level security policies ensuring users can only access their own profile and resume records.",
-            color: "#FBBF24",
-          },
-        ],
-      },
-      {
-        category: "Authentication",
-        iconKey: "ShieldCheck",
-        technologies: [
-          {
-            name: "Supabase Auth",
-            role: "User Authentication & JWT",
-            whyChosen: "Secure user sign-in with JWT tokens and seamless session state management.",
-            color: "#A855F7",
-          },
-        ],
-      },
-      {
-        category: "Cloud / DevOps",
-        iconKey: "SiAmazonaws",
-        technologies: [
-          {
-            name: "Supabase Cloud Storage",
-            role: "Resume File Storage",
-            whyChosen: "Encrypted cloud buckets for PDF resume uploads with signed URL access.",
-            color: "#3ECF8E",
-          },
-          {
-            name: "GitHub",
-            role: "Source Code Management",
-            whyChosen: "Version control and collaborative code tracking.",
-            color: "#F05032",
-          },
-        ],
-      },
-      {
-        category: "Developer Tools",
-        iconKey: "SiGit",
-        technologies: [
-          {
-            name: "Working Video Demo",
-            role: "Prototype Showcase",
-            whyChosen: "Demonstrated full end-to-end workflow from resume upload to question recommendations.",
-            color: "#FF0055",
-          },
-        ],
-      },
-      {
-        category: "Deployment",
-        iconKey: "Rocket",
-        technologies: [
-          {
-            name: "Vercel",
-            role: "Application Hosting",
-            whyChosen: "Global edge network delivery with instant continuous deployments from GitHub.",
-            color: "#FFFFFF",
-          },
-        ],
-      },
+            "name": "SQLite",
+            "role": "Offline progress",
+            "whyChosen": "Local persistence."
+          }
+        ]
+      }
     ],
-    authAndSecurity: {
-      summary: "SkillForge leverages Supabase Auth and Row-Level Security (RLS) policies to ensure candidate resume files, personal skill assessments, and career preparation plans remain strictly private and secure.",
-      flowSteps: [
+    "authAndSecurity": {
+      "summary": "Authentication uses the custom FastAPI backend. Learning progress persists locally. Email verification and reset delivery remain pending.",
+      "flowSteps": [
         {
-          step: 1,
-          title: "Supabase User Authentication",
-          description: "User creates an account or signs in; Supabase verifies credentials and issues a secure session JWT.",
+          "step": 1,
+          "title": "Account request",
+          "description": "The app contacts the configured backend."
         },
         {
-          step: 2,
-          title: "Row-Level Security (RLS) Enforcement",
-          description: "PostgreSQL tables enforce policies checking auth.uid() == user_id on all candidate profile and roadmap queries.",
-        },
-        {
-          step: 3,
-          title: "Encrypted Resume Bucket Storage",
-          description: "Uploaded resumes are stored in private Supabase buckets accessible only via short-lived signed URLs.",
-        },
-        {
-          step: 4,
-          title: "Sanitized AI Pipeline Ingress",
-          description: "Extracted resume text is sanitized to eliminate potential injection attempts prior to evaluation.",
-        },
-        {
-          step: 5,
-          title: "Isolated Profile Access",
-          description: "Guarantees complete candidate data confidentiality with zero cross-user visibility.",
-        },
+          "step": 2,
+          "title": "Session",
+          "description": "The backend manages login and sessions."
+        }
       ],
-      jwtStrategy: "Supabase JWT session tokens with automatic token refresh and encrypted cookie storage.",
-      passwordSecurity: "Managed bcrypt hashing handled natively at the Supabase authentication layer.",
-      protectedRoutes: "Next.js middleware protects dashboard and recommendation routes, redirecting unauthenticated visitors to login.",
-      securityHeaders: [
-        "Content-Security-Policy: default-src 'self'",
-        "X-Frame-Options: DENY",
-        "X-Content-Type-Options: nosniff",
-        "Strict-Transport-Security: max-age=31536000; includeSubDomains",
-      ],
-      sessionManagement: "Stateless JWT verification with active session listener.",
-      tokenValidation: "Validated automatically by Supabase client libraries on every database request.",
-      userDataProtection: "Resume documents and assessment histories isolated via PostgreSQL Row-Level Security.",
-      codeSnippet: {
-        title: "Supabase Row-Level Security (RLS) Policy for User Resumes",
-        filename: "supabase/schema.sql",
-        language: "sql",
-        code: `-- Enable Row Level Security on candidate resumes table
-ALTER TABLE candidate_resumes ENABLE ROW LEVEL SECURITY;
-
--- Allow users to only view and upload their own resumes
-CREATE POLICY "Users can only access their own resumes"
-ON candidate_resumes
-FOR ALL
-USING (auth.uid() = user_id)
-WITH CHECK (auth.uid() = user_id);`,
-      },
+      "jwtStrategy": "See backend documentation for current session implementation.",
+      "passwordSecurity": "See backend documentation for current credential handling.",
+      "protectedRoutes": "Backend account workflows require login.",
+      "securityHeaders": [],
+      "sessionManagement": "Seven-day sessions are documented in the repository.",
+      "tokenValidation": "Handled by the backend.",
+      "userDataProtection": "Learning progress is stored locally; backend data uses the configured backend."
     },
-    keyFeatures: [
+    "keyFeatures": [
       {
-        id: "feat-resume-analysis",
-        name: "AI Resume Analysis & Skill Gap Identification",
-        problemSolved: "Generic resume feedback that fails to highlight missing technical competencies for target roles.",
-        implementationDetails: "Natural language processing engine parses technical keywords, compares them against industry job descriptions, and identifies strengths and weaknesses.",
-        businessValue: "Empowers candidates to optimize their resumes and focus on learning high-ROI technical skills.",
-        technicalComplexity: "Very High",
-        complexityRationale: "Normalizing diverse PDF formatting layouts and extracting technical skill entities accurately.",
-        icon: "Brain",
+        "id": "assessment",
+        "name": "Skill assessment",
+        "problemSolved": "Learners need a starting point.",
+        "implementationDetails": "Assessment checks concepts and feeds practice.",
+        "businessValue": "Focused next steps.",
+        "technicalComplexity": "High",
+        "complexityRationale": "Connecting results to content.",
+        "icon": "Brain"
       },
       {
-        id: "feat-question-recommendation",
-        name: "Company-Specific Coding Question Recommendation",
-        problemSolved: "Traditional platforms give everyone identical generic questions regardless of target company.",
-        implementationDetails: "Multi-dimensional filter ranking questions by Company Name, Difficulty Level, Tech Stack, Interview Type, and Target Role.",
-        businessValue: "Creates realistic, highly focused interview practice aligned with candidate dream companies.",
-        technicalComplexity: "High",
-        complexityRationale: "Dynamic multi-factor ranking matching candidate skill gaps with company question frequency.",
-        icon: "Terminal",
+        "id": "revision",
+        "name": "Practice and revision",
+        "problemSolved": "Missed concepts can be forgotten.",
+        "implementationDetails": "Practice, review, and retest record local progress.",
+        "businessValue": "Repeated learning.",
+        "technicalComplexity": "High",
+        "complexityRationale": "State across sessions.",
+        "icon": "RefreshCw"
       },
       {
-        id: "feat-career-coach",
-        name: "Personalized AI Career Coach & Roadmaps",
-        problemSolved: "Disconnected career advice that is not tailored to an individual's unique background.",
-        implementationDetails: "Generates custom learning paths, recommended interview preparation strategies, and targeted milestone checklists.",
-        businessValue: "Acts like an intelligent mentor, guiding candidates step-by-step through their preparation journey.",
-        technicalComplexity: "High",
-        complexityRationale: "Balancing multiple candidate parameters (experience, role, timeline) into actionable milestones.",
-        icon: "TrendingUp",
+        "id": "catalog",
+        "name": "Company coding catalog",
+        "problemSolved": "Duplicate records obscure useful problems.",
+        "implementationDetails": "23,297 records reduced to 1,741 unique problems.",
+        "businessValue": "Company preparation.",
+        "technicalComplexity": "High",
+        "complexityRationale": "Normalization and deduplication.",
+        "icon": "Terminal"
       },
       {
-        id: "feat-prototype-demo",
-        name: "Working Video Prototype Workflow",
-        problemSolved: "Validates product interaction and workflow before complex commercial deployment.",
-        implementationDetails: "Full end-to-end prototype demo showcasing resume upload, AI skill analysis, and instant question recommendations.",
-        businessValue: "Demonstrates practical product feasibility and clear user value proposition.",
-        technicalComplexity: "High",
-        complexityRationale: "Integrating frontend Next.js components with Supabase backend and AI recommendation pipelines.",
-        icon: "Rocket",
+        "id": "career",
+        "name": "Jobs and resume tools",
+        "problemSolved": "Career tasks are separate from practice.",
+        "implementationDetails": "Job targeting and resume content rating.",
+        "businessValue": "Connects preparation to applications.",
+        "technicalComplexity": "High",
+        "complexityRationale": "Combining local and backend workflows.",
+        "icon": "Briefcase"
       },
+      {
+        "id": "interview",
+        "name": "Optional Gemini interview support",
+        "problemSolved": "Interview practice needs feedback.",
+        "implementationDetails": "Optional generation and evaluation; live AI validation pending.",
+        "businessValue": "Path to interview coaching.",
+        "technicalComplexity": "High",
+        "complexityRationale": "External model validation.",
+        "icon": "MessageSquare"
+      }
     ],
-    challengesFaced: [
+    "challengesFaced": [
       {
-        id: "chal-dataset-collection",
-        title: "Dataset Collection & Data Structuring",
-        problem: "The biggest challenge was collecting and organizing meaningful industry interview preparation data.",
-        rootCause: "Interview questions and role rubrics from various companies were unstructured, noisy, and formatted inconsistently.",
-        solution: "Built a structured data pipeline to clean, filter, categorize, and tag large volumes of interview questions across companies, roles, and difficulty tiers.",
-        outcome: "Created a structured knowledge base supporting high-precision multi-factor recommendation queries.",
-        metricDelta: "Cleaned Interview Dataset",
-      },
-      {
-        id: "chal-personalization-logic",
-        title: "Personalization & Recommendation Logic",
-        problem: "Creating useful recommendations required balancing resume content, skill levels, career goals, and interview requirements.",
-        rootCause: "Initial recommendation algorithms either produced overly generic questions or overly restrictive empty result sets.",
-        solution: "Iterated the recommendation system through multiple algorithmic refinements, implementing weighted relevance scoring based on candidate skill gaps.",
-        outcome: "Delivered highly relevant, company-tailored preparation journeys with adaptive difficulty.",
-        metricDelta: "Adaptive Relevance Scoring",
-      },
+        "id": "data",
+        "title": "Question consolidation",
+        "problem": "Company-question data included repeats.",
+        "rootCause": "Problems appeared across company and time-window rows.",
+        "solution": "Normalized source data into unique problems.",
+        "outcome": "1,741 unique problems from 23,297 records.",
+        "metricDelta": "23,297 → 1,741"
+      }
     ],
-    developmentJourney: [
+    "developmentJourney": [
       {
-        stageNumber: 1,
-        stage: "Research & Problem Discovery",
-        duration: "Week 1-2",
-        title: "Student Pain Point Analysis & Career Prep Discovery",
-        description: "Identified key limitations in generic resume feedback, unstructured interview prep, and static coding practice platforms.",
-        deliverables: ["Product Specification", "Interview Pain Point Survey", "UI Wireframes"],
-        keyMilestone: "Defined the vision for a personalized AI career coach.",
-      },
-      {
-        stageNumber: 2,
-        stage: "Dataset Collection & Data Wrangling",
-        duration: "Week 3-5",
-        title: "Interview Data Cleaning & Taxonomy Design",
-        description: "Collected, cleaned, filtered, and structured large volumes of company interview questions and skill requirements.",
-        deliverables: ["Categorized Question Database", "Company Tag Index", "Skill Taxonomy Matrix"],
-        keyMilestone: "Established clean structured dataset for recommendation queries.",
-      },
-      {
-        stageNumber: 3,
-        stage: "AI Resume & Recommendation Engine",
-        duration: "Week 6-8",
-        title: "Algorithm Engineering & Skill Gap Identifier",
-        description: "Built the resume analysis pipeline, skill gap extraction logic, and multi-factor question recommendation algorithm.",
-        deliverables: ["Resume Analysis Module", "Recommendation Algorithm", "Personalization Engine"],
-        keyMilestone: "Achieved balanced, high-accuracy question suggestions based on candidate profile.",
-      },
-      {
-        stageNumber: 4,
-        stage: "Next.js UI & Supabase Integration",
-        duration: "Week 9-12",
-        title: "Frontend Development & Backend Architecture",
-        description: "Developed Next.js App Router components with Tailwind CSS and integrated Supabase for Auth, PostgreSQL, and storage.",
-        deliverables: ["Next.js Web Application", "Supabase Backend Schema", "RLS Security Policies"],
-        keyMilestone: "Completed responsive functional prototype.",
-      },
-      {
-        stageNumber: 5,
-        stage: "Prototype Demo & Video Production",
-        duration: "Week 13-14",
-        title: "End-to-End Workflow Testing & Video Showcase",
-        description: "Validated the complete workflow from resume upload to question recommendations and produced a working video demo.",
-        deliverables: ["Working Video Demo", "Product Showcase", "Documentation"],
-        keyMilestone: "Demonstrated complete functional workflow in working video showcase.",
-      },
-    ],
-    resultsAndImpact: {
-      metrics: [
-        { value: "100%", label: "Personalized Workflow", change: "Tailored to target company and role" },
-        { value: "5+", label: "Filter Dimensions", change: "Company, Difficulty, Tech Stack, Role, Type" },
-        { value: "1-Click", label: "Resume Diagnostic", change: "Instant skill gap identification" },
-        { value: "Full Demo", label: "Working Prototype", change: "Complete demonstrated workflow" },
-      ],
-      achievements: [
-        "Built a functional AI career preparation platform combining resume intelligence with coding recommendations.",
-        "Engineered an intelligent question recommendation engine filtered by company, role, difficulty, and skill gaps.",
-        "Integrated Supabase PostgreSQL, Authentication, and private storage with Row-Level Security.",
-        "Demonstrated the complete functional workflow through a working product video.",
-      ],
-      engineeringGrowth: [
-        "Mastered dataset collection, cleaning, and structured categorization pipelines.",
-        "Deepened practical expertise in recommendation algorithms, weighted ranking, and NLP entity extraction.",
-        "Gained hands-on experience building full-stack applications with Next.js and Supabase.",
-      ],
-    },
-    learnings: {
-      technical: [
-        "Data quality and structuring are the most critical prerequisites for effective AI recommendation workflows.",
-        "Supabase Row-Level Security (RLS) simplifies tenant isolation by enforcing security rules directly in the database engine.",
-      ],
-      product: [
-        "Students find company-specific coding questions significantly more motivating than generic problem sequences.",
-        "Highlighting missing skills provides immediate, actionable direction for project building.",
-      ],
-      systemDesign: [
-        "Decoupling the recommendation scoring algorithm from the database query layer allows rapid tuning without schema changes.",
-      ],
-      performance: [
-        "Pre-indexing question tags and company identifiers in PostgreSQL ensures sub-50ms recommendation lookups.",
-      ],
-      architecture: [
-        "A clean separation between resume parsing, skill gap mapping, and question generation ensures modular maintainability.",
-      ],
-      deployment: [
-        "Building a functional prototype and showcasing it via video is an effective way to validate product-market fit.",
-      ],
-    },
-    futureImprovements: [
-      {
-        phase: "Phase 1 - AI Mock Interviews",
-        timeframe: "Q4 2026",
-        title: "AI Voice Mock Interviews & Live Feedback",
-        features: [
-          {
-            title: "Conversational AI Technical Interviews",
-            description: "Interactive voice-based mock interview agent asking behavioral and technical questions with real-time scoring.",
-            category: "AI",
-          },
-          {
-            title: "Live Coding Sandbox Integration",
-            description: "In-browser code execution sandbox allowing candidates to solve recommended questions directly on the platform.",
-            category: "Scalability",
-          },
-          {
-            title: "Peer Mock Interview Matching",
-            description: "Community matching system connecting candidates preparing for the same company for peer practice.",
-            category: "Analytics",
-          },
+        "stageNumber": 1,
+        "stage": "Learning",
+        "duration": "Prototype phase",
+        "title": "Assessment and revision",
+        "description": "Built assessment, practice, review, and progress.",
+        "deliverables": [
+          "Android screens",
+          "SQLite persistence"
         ],
+        "keyMilestone": "Offline learning flow."
       },
+      {
+        "stageNumber": 2,
+        "stage": "Career",
+        "duration": "Prototype phase",
+        "title": "Company, jobs, and resume",
+        "description": "Added catalog, job targeting, and resume rating.",
+        "deliverables": [
+          "Coding catalog",
+          "Career screens"
+        ],
+        "keyMilestone": "Connected preparation flow."
+      },
+      {
+        "stageNumber": 3,
+        "stage": "Delivery",
+        "duration": "Preview phase",
+        "title": "APK and demo",
+        "description": "Produced an installable build and video.",
+        "deliverables": [
+          "APK",
+          "Demo",
+          "Repository"
+        ],
+        "keyMilestone": "Reviewable evidence."
+      }
     ],
-    gallery: [
-      {
-        id: "gal-1",
-        title: "SkillForge Career Dashboard",
-        viewType: "Desktop Views",
-        image: "/projects/skillforge.png",
-        caption: "Main career preparation interface featuring resume analysis overview, skill gap indicators, and recommended actions.",
-      },
-      {
-        id: "gal-2",
-        title: "Company-Specific Practice Selector",
-        viewType: "Feature Screens",
-        image: "/projects/skillforge.png",
-        caption: "Intelligent question recommendation explorer with multi-dimensional filtering by company, difficulty, and role.",
-      },
-      {
-        id: "gal-3",
-        title: "Mobile Responsive View",
-        viewType: "Mobile Views",
-        image: "/projects/skillforge.png",
-        caption: "Fluid mobile layout enabling on-the-go resume diagnostic review and practice question exploration.",
-      },
-    ],
-    links: {
-      liveDemo: "https://drive.google.com/file/d/16XBSGHRMePketYUAwlzTM_qGO98CUzCW/view?usp=drive_link",
-      github: "https://github.com/devlopingandroid/SkillForge-AI",
-      documentation: "https://github.com/devlopingandroid/SkillForge-AI#readme",
+    "resultsAndImpact": {
+      "metrics": [
+        {
+          "value": "23,297",
+          "label": "Source records",
+          "change": "Company-question rows processed"
+        },
+        {
+          "value": "1,741",
+          "label": "Unique problems",
+          "change": "Canonical coding catalog"
+        },
+        {
+          "value": "APK",
+          "label": "Android build",
+          "change": "Installable preview available"
+        }
+      ],
+      "achievements": [
+        "Implemented an Android-first preparation prototype.",
+        "Built offline SQLite storage and a custom FastAPI backend.",
+        "Published source, demo, and APK for review."
+      ],
+      "engineeringGrowth": [
+        "Connected product design, implementation, testing, and packaging."
+      ]
     },
+    "learnings": {
+      "technical": [
+        "Offline progress needs careful persistence."
+      ],
+      "product": [
+        "A connected preparation flow can reduce context switching."
+      ],
+      "systemDesign": [
+        "Optional AI services are separate from core offline learning."
+      ],
+      "performance": [
+        "Deduplication simplifies the shipped catalog."
+      ],
+      "architecture": [
+        "Local storage and backend services serve different needs."
+      ],
+      "deployment": [
+        "An APK and public demo make the prototype reviewable."
+      ]
+    },
+    "futureImprovements": [
+      {
+        "phase": "Validation",
+        "timeframe": "Next",
+        "title": "Device and AI validation",
+        "features": [
+          {
+            "title": "Live Gemini testing",
+            "description": "Validate generation and evaluation with a configured provider.",
+            "category": "AI"
+          },
+          {
+            "title": "Device testing",
+            "description": "Run the Android flow on additional devices.",
+            "category": "Mobile"
+          }
+        ]
+      }
+    ],
+    "gallery": [
+      {
+        "id": "gal-1",
+        "title": "SkillForge preview",
+        "viewType": "Mobile Views",
+        "image": "/projects/skillforge.png",
+        "caption": "Project preview; see the demo for the Android workflow."
+      }
+    ],
+    "links": {
+      "liveDemo": "https://drive.google.com/file/d/11YlxuklT8L0INn7hA0lykifF24dW8c7A/view?usp=sharing",
+      "github": "https://github.com/devlopingandroid/SkillForge",
+      "documentation": "https://github.com/devlopingandroid/SkillForge#readme"
+    }
   },
 });
-
