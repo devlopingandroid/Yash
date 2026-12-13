@@ -1601,9 +1601,9 @@ exports.createMedia = async (req, res) => {
     "teamSize": "Solo project",
     "projectType": "Installable Android prototype",
     "status": "APK and demo available",
-    "heroImage": "/projects/skillforge.png",
+    "heroImage": "/projects/skillforge-video-frame.jpg",
     "githubUrl": "https://github.com/devlopingandroid/SkillForge",
-    "liveUrl": "https://drive.google.com/file/d/11YlxuklT8L0INn7hA0lykifF24dW8c7A/view?usp=sharing",
+    "liveUrl": "https://drive.google.com/file/d/15FIUd890GXj2QQ94vY0hK1tIsCbR-JOF/view?usp=drive_link",
     "docUrl": "https://github.com/devlopingandroid/SkillForge#readme",
     "quickStats": {
       "duration": "Personal project",
@@ -1994,12 +1994,12 @@ exports.createMedia = async (req, res) => {
         "id": "gal-1",
         "title": "SkillForge preview",
         "viewType": "Mobile Views",
-        "image": "/projects/skillforge.png",
+        "image": "/projects/skillforge-video-frame.jpg",
         "caption": "Project preview; see the demo for the Android workflow."
       }
     ],
     "links": {
-      "liveDemo": "https://drive.google.com/file/d/11YlxuklT8L0INn7hA0lykifF24dW8c7A/view?usp=sharing",
+      "liveDemo": "https://drive.google.com/file/d/15FIUd890GXj2QQ94vY0hK1tIsCbR-JOF/view?usp=drive_link",
       "github": "https://github.com/devlopingandroid/SkillForge",
       "documentation": "https://github.com/devlopingandroid/SkillForge#readme"
     }
