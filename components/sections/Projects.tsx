@@ -121,7 +121,7 @@ const ProjectCard3D: React.FC<{ project: Project; index: number }> = ({
             {/* Browser URL bar snippet */}
             <div className="text-[10px] font-sans text-muted bg-dark-surface px-3 py-0.5 rounded-md border border-dark-border/50 truncate max-w-[140px] flex items-center gap-1">
               <span className="text-accent-teal/70">https://</span>
-              <span>{project.title.toLowerCase().replace(/\s+/g, "")}.app</span>
+              <span>{project.id === "proj-skillforge" ? "github.com/devlopingandroid/SkillForge" : `${project.title.toLowerCase().replace(/\s+/g, "")}.app`}</span>
             </div>
           </div>
 
