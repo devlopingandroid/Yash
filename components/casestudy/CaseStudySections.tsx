@@ -623,6 +623,7 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({ project })
           </div>
 
           {/* Security Headers */}
+          {project.authAndSecurity.securityHeaders.length > 0 && (
           <div className="bg-dark-bg/90 border border-dark-border rounded-xl p-5 mb-8">
             <span className="text-xs font-mono font-bold text-accent-teal uppercase tracking-wider block mb-3">
               Production HTTP Security Headers Enforced
@@ -636,6 +637,7 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({ project })
               ))}
             </div>
           </div>
+          )}
 
           {/* Security Code Snippet */}
           {project.authAndSecurity.codeSnippet && (
@@ -1165,7 +1167,7 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({ project })
                 target="_blank"
                 icon={<ExternalLink className="w-4 h-4" />}
               >
-                Launch Live App
+                {project.slug === "skillforge" ? "Watch Demo Video" : "Launch Live App"}
               </Button>
             )}
 
