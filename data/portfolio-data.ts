@@ -598,12 +598,12 @@ export const projectsData: Project[] = fixAssets([
   {
     id: "proj-skillforge",
     title: "SkillForge",
-    tag: "AI Career Prep",
-    description: "AI career prep platform analyzing resumes, identifying skill gaps, and generating targeted DSA drills.",
-    techBadges: ["Next.js", "TypeScript", "Tailwind", "Supabase", "AI Pipeline"],
+    tag: "Android Career Prep",
+    description: "Installable Android prototype for skill assessment, targeted practice, revision, company preparation, job targeting, and resume rating.",
+    techBadges: ["React Native", "Expo", "TypeScript", "SQLite", "FastAPI"],
     image: "/projects/skillforge.png",
-    githubUrl: "https://github.com/devlopingandroid/SkillForge-AI",
-    liveUrl: "https://drive.google.com/file/d/16XBSGHRMePketYUAwlzTM_qGO98CUzCW/view?usp=drive_link",
+    githubUrl: "https://github.com/devlopingandroid/SkillForge",
+    liveUrl: "https://drive.google.com/file/d/11YlxuklT8L0INn7hA0lykifF24dW8c7A/view?usp=sharing",
     featured: true,
   },
 ]);
